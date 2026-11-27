@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "io.github.smiiiles.deskhud",
+    "Name": "Desk HUD",
+    "Description": "System stats or Spotify now playing for the desktop",
+    "Icon": "utilities-system-monitor",
+    "Authors": [{ "Name": "Smiiiles" }],
+    "Version": "1.0",
+    "License": "GPL-2.0+",
+    "Category": "System Information",
+    "FormFactors": ["desktop"]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

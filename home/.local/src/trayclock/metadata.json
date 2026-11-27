@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "io.github.smiiiles.trayclock",
+    "Name": "Tray Clock",
+    "Description": "Two-line Windows-style clock with date, weather and seconds",
+    "Icon": "preferences-system-time",
+    "Authors": [{ "Name": "Smiiiles" }],
+    "Version": "1.0",
+    "License": "GPL-2.0+",
+    "Category": "Date and Time",
+    "FormFactors": ["panel"]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

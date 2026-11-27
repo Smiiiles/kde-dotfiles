@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "io.github.smiiiles.panelmusic",
+    "Name": "Panel Music",
+    "Description": "Now playing island for the panel, follows music apps and browsers",
+    "Icon": "media-playback-start",
+    "Authors": [{ "Name": "Smiiiles" }],
+    "Version": "1.0",
+    "License": "GPL-2.0+",
+    "Category": "Multimedia",
+    "FormFactors": ["panel"]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

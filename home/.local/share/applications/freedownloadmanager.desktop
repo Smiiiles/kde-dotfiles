@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Free Download Manager
+Exec=/home/USER/.local/opt/freedownloadmanager/fdm %U
+Icon=/home/USER/.local/opt/freedownloadmanager/icon.png
+Categories=Network;

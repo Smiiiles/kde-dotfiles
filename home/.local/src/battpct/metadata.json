@@ -1,0 +1,17 @@
+{
+  "KPlugin": {
+    "Id": "io.github.smiiiles.battpct",
+    "Name": "Power and Battery Percent",
+    "Description": "Battery icon with centered percentage",
+    "Icon": "battery-080",
+    "Authors": [{ "Name": "Smiiiles" }],
+    "Version": "1.1",
+    "License": "GPL-2.0+",
+    "Category": "System Information",
+    "FormFactors": ["panel"]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-NotificationArea": "true",
+  "X-Plasma-NotificationAreaCategory": "Hardware"
+}

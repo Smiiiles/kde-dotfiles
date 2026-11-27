@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Id": "io.github.smiiiles.sysmon",
+        "Name": "Sysmon",
+        "Description": "One system stat with an icon, for a panel island",
+        "Icon": "utilities-system-monitor",
+        "Version": "1.0",
+        "License": "GPL-2.0+",
+        "Authors": [{ "Name": "Smiiiles" }],
+        "FormFactors": ["panel"]
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

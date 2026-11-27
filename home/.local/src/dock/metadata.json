@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "io.github.smiiiles.dock",
+        "Name": "Dock",
+        "Description": "Desktop dock that only shows on the desktop",
+        "Icon": "view-app-grid",
+        "Version": "1.0",
+        "License": "GPL-2.0+",
+        "Authors": [{ "Name": "Smiiiles" }]
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

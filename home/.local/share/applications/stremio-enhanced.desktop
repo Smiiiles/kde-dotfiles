@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Stremio Enhanced
+Exec=/home/USER/apps/StremioEnhanced.AppImage --ozone-platform=wayland
+Icon=stremio-enhanced
+Terminal=false
+Categories=AudioVideo;Player;
+MimeType=x-scheme-handler/stremio;

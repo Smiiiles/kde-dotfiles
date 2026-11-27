@@ -1,0 +1,63 @@
+#!/bin/bash
+Q=$(command -v qdbus || command -v qdbus-qt6)
+"$Q" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript '
+var ps = panels();
+var bottom = null, top = null;
+for (var i = 0; i < ps.length; i++) {
+  if (ps[i].location == "bottom") bottom = ps[i];
+  if (ps[i].location == "top") top = ps[i];
+}
+if (!bottom || !top) {
+  print("need both a top and a bottom panel");
+} else {
+  var tw = top.widgets();
+  for (var t = 0; t < tw.length; t++) {
+    var ty = tw[t].type;
+    if (ty == "org.kde.plasma.systemtray" || ty == "org.kde.plasma.colorpicker" || ty == "io.github.smiiiles.panelmusic" || ty == "io.github.smiiiles.trayclock" || ty == "io.github.smiiiles.battpct") { tw[t].remove(); continue; }
+    if (ty == "org.kde.plasma.panelspacer") {
+      tw[t].currentConfigGroup = ["General"];
+      if (String(tw[t].readConfig("expanding", true)) == "false") tw[t].remove();
+    }
+  }
+  bottom.currentConfigGroup = ["General"];
+  var order = String(bottom.readConfig("AppletOrder", "")).split(";");
+  var bw = bottom.widgets();
+  var byId = {};
+  for (var b = 0; b < bw.length; b++) byId[String(bw[b].id)] = bw[b];
+  var start = -1;
+  for (var o = 0; o < order.length; o++) {
+    var w0 = byId[order[o]];
+    if (w0 && (w0.type == "org.kde.plasma.systemtray" || w0.type == "io.github.smiiiles.trayclock" || w0.type == "io.github.smiiiles.battpct")) { start = o; break; }
+  }
+  if (start < 0) {
+    print("could not find the tray in the bottom panel");
+  } else {
+    top.addWidget("io.github.smiiiles.panelmusic");
+    var gap = top.addWidget("org.kde.plasma.panelspacer");
+    gap.currentConfigGroup = ["General"];
+    gap.writeConfig("expanding", false);
+    gap.writeConfig("length", 8);
+    var skip = ["io.github.smiiiles.pad", "io.github.smiiiles.panelmusic", "luisbocanegra.panel.colorizer", "org.kde.plasma.icontasks", "org.kde.plasma.taskmanager", "org.kde.plasma.kickoff"];
+    var lists = ["extraItems", "hiddenItems", "shownItems", "knownItems"];
+    var copied = [];
+    for (var k = start; k < order.length; k++) {
+      var w = byId[order[k]];
+      if (!w || skip.indexOf(w.type) >= 0) continue;
+      var n = top.addWidget(w.type);
+      var gs = w.configGroups;
+      for (var g = 0; g < gs.length; g++) {
+        w.currentConfigGroup = [gs[g]];
+        n.currentConfigGroup = [gs[g]];
+        var keys = w.configKeys;
+        for (var c = 0; c < keys.length; c++) {
+          var val = w.readConfig(keys[c], "");
+          if (lists.indexOf(keys[c]) >= 0 && typeof val === "string") val = val.split(",").filter(function(x) { return x.length > 0; });
+          n.writeConfig(keys[c], val);
+        }
+      }
+      copied.push(w.type);
+    }
+    print("copied: " + copied.join(", "));
+  }
+}
+'

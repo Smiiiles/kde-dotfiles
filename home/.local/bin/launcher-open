@@ -1,0 +1,3 @@
+#!/bin/bash
+Q=$(command -v qdbus || command -v qdbus-qt6)
+"$Q" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.activateLauncherMenu

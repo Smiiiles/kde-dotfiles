@@ -1,0 +1,22 @@
+[6e7bfec4-6e7c-4719-bede-4f52656dd0bc]
+Description=Window settings for com.stremio.Stremio
+fullscreen=true
+fullscreenrule=2
+title=Stremio
+types=1
+wmclass=\scom.stremio.Stremio
+wmclasscomplete=true
+wmclassmatch=1
+
+[921ceea5-6aa9-40ac-a24b-2b391f7bed1d]
+Description=Window settings for stremio-enhanced
+fullscreen=true
+fullscreenrule=2
+title=Stremio - Freedom to Stream
+titlematch=1
+types=1
+wmclass=stremio-enhanced
+wmclassmatch=1
+
+[General]
+Order=921ceea5-6aa9-40ac-a24b-2b391f7bed1d,6e7bfec4-6e7c-4719-bede-4f52656dd0bc

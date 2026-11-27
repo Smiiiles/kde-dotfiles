@@ -1,0 +1,25 @@
+#!/bin/bash
+Q=$(command -v qdbus || command -v qdbus-qt6)
+"$Q" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript '
+var L = "";
+var ps = panels();
+for (var i = 0; i < ps.length; i++) {
+  var ws = ps[i].widgets();
+  for (var j = 0; j < ws.length; j++) {
+    if (ws[j].type == "org.kde.plasma.icontasks" || ws[j].type == "org.kde.plasma.taskmanager") {
+      ws[j].currentConfigGroup = ["General"];
+      L = ws[j].readConfig("launchers", "");
+    }
+  }
+}
+var arr = (typeof L === "string") ? L.split(",").filter(function(x) { return x.length > 0; }) : L;
+var ds = desktops();
+for (var k = 0; k < ds.length; k++) {
+  var dw = ds[k].widgets("io.github.smiiiles.dock");
+  for (var m = 0; m < dw.length; m++) {
+    dw[m].currentConfigGroup = ["General"];
+    dw[m].writeConfig("launchers", arr);
+  }
+}
+print(arr.join("\n"));
+'

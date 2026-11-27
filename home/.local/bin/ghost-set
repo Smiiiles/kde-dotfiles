@@ -1,0 +1,4 @@
+#!/bin/bash
+Q=$(command -v qdbus || command -v qdbus-qt6)
+ICON=$(printf '%s' "$5" | sed 's/["\\]/\\&/g')
+"$Q" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "var ds = desktops(); for (var i = 0; i < ds.length; i++) { var w = ds[i].widgets('io.github.smiiiles.dock'); for (var j = 0; j < w.length; j++) { w[j].currentConfigGroup = ['General']; w[j].writeConfig('ghostX', $1); w[j].writeConfig('ghostY', $2); w[j].writeConfig('ghostW', $3); w[j].writeConfig('ghostH', $4); w[j].writeConfig('ghostIcon', \"$ICON\"); } }"

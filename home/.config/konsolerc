@@ -1,0 +1,14 @@
+[Desktop Entry]
+DefaultProfile=Nobara.profile
+
+[General]
+ConfigVersion=1
+
+[Notification Messages]
+CloseAllEmptyTabs=true
+CloseAllTabs=true
+ShowPasteHugeTextWarning=false
+ShowPasteUnprintableWarning=false
+
+[UiSettings]
+ColorScheme=

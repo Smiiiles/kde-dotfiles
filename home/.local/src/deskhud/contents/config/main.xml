@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="part" type="String"><default>stats</default></entry>
+    <entry name="hudHidden" type="Bool"><default>false</default></entry>
+    <entry name="selfHidden" type="Bool"><default>false</default></entry>
+    <entry name="fontFamily" type="String"><default>Google Sans</default></entry>
+    <entry name="topInset" type="Int"><default>0</default></entry>
+    <entry name="showViz" type="Bool"><default>true</default></entry>
+    <entry name="latitude" type="String"><default>59.3383</default></entry>
+    <entry name="longitude" type="String"><default>18.0849</default></entry>
+  </group>
+</kcfg>

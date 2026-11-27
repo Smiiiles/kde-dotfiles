@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "io.github.smiiiles.clockwallpaper",
+    "Name": "Image with Clock",
+    "Description": "Wallpaper image with a centered clock, date and weather",
+    "Icon": "preferences-desktop-wallpaper",
+    "Authors": [{ "Name": "Smiiiles" }],
+    "Version": "1.0",
+    "License": "GPL-2.0+"
+  },
+  "KPackageStructure": "Plasma/Wallpaper",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

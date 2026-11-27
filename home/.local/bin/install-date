@@ -1,0 +1,5 @@
+#!/bin/bash
+if [ -s "$HOME/.config/install-date" ]; then cat "$HOME/.config/install-date"; exit 0; fi
+t=$(stat -c %W / 2>/dev/null)
+if ! [ "${t:-0}" -gt 0 ] 2>/dev/null; then t=$(stat -c %Y /etc/machine-id); fi
+echo "$t"

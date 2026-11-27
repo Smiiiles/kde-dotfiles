@@ -1,0 +1,5 @@
+*.bak
+*.zip
+*.orig
+*.rej
+__pycache__/

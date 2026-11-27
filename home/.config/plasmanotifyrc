@@ -1,0 +1,17 @@
+[Applications][brave-browser]
+Seen=true
+
+[Applications][discord]
+Seen=true
+
+[Applications][org.kde.kclock]
+Seen=true
+
+[Applications][org.kde.spectacle]
+ShowPopups=false
+
+[Applications][org.mozilla.firefox]
+Seen=true
+
+[Applications][org.qbittorrent.qBittorrent]
+Seen=true

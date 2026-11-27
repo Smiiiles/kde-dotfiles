@@ -1,0 +1,6 @@
+[Daemon]
+LockOnResume=true
+Timeout=0
+
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file:///home/USER/.local/share/wallpapers/corselis-blue.png
