@@ -1,4 +1,4 @@
-# Windows-style KDE Plasma rice
+# KDE Plasma rice
 
 Plasma 6.7 on Wayland (Fedora/Nobara). Made on a 14" laptop at 159% scaling.
 
