@@ -96,6 +96,7 @@ if [ "$1" = "--sddm" ] && [ -d "$R/sddm/sddm-astronaut-theme" ]; then
   sudo dnf install -y git sddm sddm-wayland-plasma qt6-qtvirtualkeyboard qt6-qtmultimedia qt6-qtsvg
   [ -d /usr/share/sddm/themes/sddm-astronaut-theme ] || { rm -rf /tmp/sddm-astronaut-theme && git clone --depth 1 https://github.com/Keyitdev/sddm-astronaut-theme.git /tmp/sddm-astronaut-theme && sudo cp -a /tmp/sddm-astronaut-theme /usr/share/sddm/themes/ && sudo rm -rf /usr/share/sddm/themes/sddm-astronaut-theme/.git && rm -rf /tmp/sddm-astronaut-theme; }
   sudo cp -a "$R/sddm/sddm-astronaut-theme/." /usr/share/sddm/themes/sddm-astronaut-theme/
+  [ -f /usr/share/sddm/themes/sddm-astronaut-theme/Backgrounds/bluenightsky.jpg ] || echo "WARNING: login background missing. Put bluenightsky.jpg in /usr/share/sddm/themes/sddm-astronaut-theme/Backgrounds/ (see README)"
   sudo mkdir -p /etc/sddm.conf.d
   for f in "$R"/sddm/conf/*.conf; do
     [ -f "$f" ] || continue
