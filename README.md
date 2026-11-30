@@ -1,8 +1,16 @@
-# KDE Plasma rice
+<h1 align="center">KDE Plasma rice</h1>
+
+<p align="center">
+  <a href="https://github.com/Smiiiles/kde-dotfiles/releases/latest"><img src="https://img.shields.io/github/v/release/Smiiiles/kde-dotfiles" alt="Latest release"></a>
+  <a href="https://github.com/Smiiiles/kde-dotfiles/stargazers"><img src="https://img.shields.io/github/stars/Smiiiles/kde-dotfiles" alt="GitHub stars"></a>
+  <a href="https://github.com/Smiiiles/kde-dotfiles/commits/main"><img src="https://img.shields.io/github/last-commit/Smiiiles/kde-dotfiles" alt="Last commit"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Smiiiles/kde-dotfiles" alt="License"></a>
+  <a href="https://ko-fi.com/smiiles"><img src="https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=kofi&logoColor=white" alt="Support on Ko-fi"></a>
+</p>
 
 Plasma 6.7 on Wayland (Fedora/Nobara). Made on a 14" laptop at 159% scaling.
 
-## Install
+## Installing it
 
     bash install.sh
 
@@ -27,8 +35,22 @@ Weather widgets default to Stockholm. Set your own location in each widget's set
 
 Panel Colorizer by luisbocanegra, sddm-astronaut-theme by Keyitdev, Papirus icons by the Papirus team, the Utterly Round Dark window decoration (GPL-2.0, license included in its folder), BackgroundManager by Narukami.
 
-Written with Claude Opus 5.5 (Medium).
+## A few notes
+
+- This is a side project, maintained when time allows. Bug reports and pull requests are welcome. If something breaks, say which Plasma version and distro you use, and include the output of `install.sh`. That helps a lot when trying to reproduce it.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to get started. Everyone taking part in the project is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Support
+
+If it's useful to you, starring the repo or buying me a coffee on [Ko-fi](https://ko-fi.com/smiiles) helps keep it going.
+
+Questions, bugs or feature requests: open an [issue](https://github.com/Smiiiles/kde-dotfiles/issues), or email [smiles.foil072@passinbox.com](mailto:smiles.foil072@passinbox.com).
 
 ## License
 
-GPL-2.0-or-later, see `LICENSE`. Third-party parts keep their own licenses.
+GPL-2.0-or-later, see [LICENSE](LICENSE). Third-party parts keep their own licenses.
+
+Written with Claude Opus 5.5 (Medium).
