@@ -35,9 +35,9 @@ Weather widgets default to Stockholm. Set your own location in each widget's set
 
 Panel Colorizer by luisbocanegra, sddm-astronaut-theme by Keyitdev, Papirus icons by the Papirus team, the Utterly Round Dark window decoration (GPL-2.0, license included in its folder), BackgroundManager by Narukami.
 
-## A few notes
+## Notes
 
-- This is a side project, maintained when time allows. Bug reports and pull requests are welcome. If something breaks, say which Plasma version and distro you use, and include the output of `install.sh`. That helps a lot when trying to reproduce it.
+- Built for my own setup and fixed when I have time. Issues and pull requests are welcome. If something breaks, say which Plasma version and distro you use, and include the output of `install.sh`. That helps a lot when trying to reproduce it.
 
 ## Contributing
 
