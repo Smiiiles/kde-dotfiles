@@ -21,7 +21,6 @@ Every pull request is reviewed before merging. Changes get extra attention when 
 
 - anything `install.sh` overwrites in your home folder
 - anything run with `sudo`, like the SDDM theme
-- third-party files and their licenses
 
 If your change touches any of these, say so in the pull request and explain why it's needed.
 
