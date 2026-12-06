@@ -1,0 +1,4 @@
+`install.sh`	The installer on its own. Run it from the unpacked source, since it needs the rest of the repo
+`kde-dotfiles.tar.gz`	The whole rice: `install.sh`, `home/` (configs, widgets, scripts), `sddm/` (login theme), `extras/`
+`SHA256SUMS`	SHA-256 checksums of the files above. Check them with `sha256sum -c SHA256SUMS --ignore-missing`
+Source code (zip, tar.gz)	The repo at this version, same content as the tarball
