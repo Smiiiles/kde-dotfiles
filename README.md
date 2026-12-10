@@ -8,7 +8,7 @@
   <a href="https://ko-fi.com/smiiles"><img src="https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=kofi&logoColor=white" alt="Support on Ko-fi"></a>
 </p>
 
-Plasma 6.7 on Wayland (Fedora/Nobara). Made on a 14" laptop at 159% scaling.
+Plasma 6.8 on Wayland (Fedora/Nobara). Made on a 14" laptop at 159% scaling.
 
 ## Installing it
 
@@ -19,6 +19,8 @@ Add --sddm to also switch the login screen to SDDM with the rice's own login the
 Everything the installer overwrites is backed up to ~/rice-backup-DATE first. Your own global shortcuts are kept; the rice's shortcuts are added on top.
 
 Weather widgets default to Stockholm. Set your own location in each widget's settings.
+
+On Nobara the installer also keeps `kde-nobara` installed. The rice uses its Plasma style and colour scheme, and Nobara's `nobara-community-wallpapers` package currently removes it on update, so the installer swaps it back and excludes that package from dnf in `/etc/dnf/libdnf5.conf.d/90-keep-kde-nobara.conf`.
 
 ## Not included
 

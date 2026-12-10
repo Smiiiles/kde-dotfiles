@@ -9,6 +9,18 @@ echo "Installing packages"
 sudo dnf install -y kitty cava fastfetch python3 rsync git gcc gcc-c++ cmake extra-cmake-modules libplasma-devel \
   kf6-kcoreaddons-devel python3-dbus python3-gobject gettext papirus-icon-theme plasma-milou kf6-kirigami-addons
 
+if grep -qi nobara /etc/os-release; then
+  echo "Keeping kde-nobara (Nobara Plasma style and colours) installed"
+  printf '[main]\nexcludepkgs=nobara-community-wallpapers\n' | sudo tee /etc/dnf/libdnf5.conf.d/90-keep-kde-nobara.conf >/dev/null
+  if ! rpm -q kde-nobara >/dev/null 2>&1; then
+    if rpm -q nobara-community-wallpapers >/dev/null 2>&1; then
+      sudo dnf swap -y --setopt=obsoletes=False nobara-community-wallpapers kde-nobara
+    else
+      sudo dnf install -y --setopt=obsoletes=False kde-nobara
+    fi
+  fi
+fi
+
 echo "Building Panel Colorizer"
 rm -rf ~/.cache/plasma-panel-colorizer
 git clone --depth 1 https://github.com/luisbocanegra/plasma-panel-colorizer.git ~/.cache/plasma-panel-colorizer

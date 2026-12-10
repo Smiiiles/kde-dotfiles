@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Smiles"
+            }
+        ],
+        "Description": "Plain splash screen for the rice: navy to black, logo, thin progress bar",
+        "Id": "io.github.smiiiles.splash",
+        "License": "GPL-2.0-or-later",
+        "Name": "Smiles Splash"
+    },
+    "X-Plasma-APIVersion": "2"
+}

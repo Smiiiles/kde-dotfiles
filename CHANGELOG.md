@@ -6,11 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
+### Added
+
+- Own splash screen (`io.github.smiiiles.splash`): navy to black gradient, Nobara logo and a thin accent-blue progress bar. Comes with its `ksplashrc` setting, plus `plasmarc` so the Plasma style comes along too.
+
+### Fixed
+
+- On Nobara, `install.sh` now keeps `kde-nobara` installed. Nobara's `nobara-community-wallpapers` package removes it on update, which reset the rice to Breeze (square bottom panel, Breeze tray icons, Breeze splash). The installer swaps it back and excludes that package from dnf.
+
 ## [1.0.0] - 2026-11-29
 
 ### Added
 
 - First release: the whole KDE Plasma 6 rice with an installer that installs every package with dnf, builds Panel Colorizer, installs the widgets and backs up everything it overwrites first. `--sddm` also switches the login screen.
 
-[unreleased]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.0.0...HEAD
+[unreleased]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Smiiiles/kde-dotfiles/releases/tag/v1.0.0

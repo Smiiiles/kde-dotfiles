@@ -127,7 +127,7 @@ PlasmoidItem {
             property var c: model.isMultiplexer === true ? null : model.container
             property Image probe: Image { source: d.c ? d.c.artUrl : ""; asynchronous: true }
                     readonly property bool realMusicArt: probe.status === Image.Ready && probe.implicitWidth >= 150 && probe.implicitHeight > 0 && Math.abs(probe.implicitWidth / probe.implicitHeight - 1) < 0.1
-                    readonly property bool musicLike: d.c ? (realMusicArt && String(d.c.artist || "") !== "" && !/^[^\s]+\.[a-z]{2,}$/i.test(String(d.c.artist || "")) && !/jellyfin/i.test(String(d.c.track || "") + " " + String(d.c.artist || "") + " " + String(d.c.album || "")) && !(d.c.length > 1200000000)) : false
+                    readonly property bool musicLike: d.c ? (realMusicArt && String(d.c.artist || "") !== "" && !/^[^\s]+\.[a-z]{2,}$/i.test(String(d.c.artist || "")) && !/lillewatch|jellyfin/i.test(String(d.c.track || "") + " " + String(d.c.artist || "") + " " + String(d.c.album || "")) && !(d.c.length > 1200000000)) : false
                     Component.onCompleted: if (c) root.players = root.players.concat([d])
             Component.onDestruction: if (c) root.players = root.players.filter(function(x) { return x !== d })
         }

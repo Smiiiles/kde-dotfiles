@@ -10,7 +10,7 @@ $CHANGES
 
 ## Supported
 
-Fedora and Nobara only (the installer uses dnf), KDE Plasma 6.7 on Wayland. Tested on x86_64.
+Fedora and Nobara only (the installer uses dnf), KDE Plasma 6.8 on Wayland. Tested on x86_64.
 
 ## Files
 
