@@ -20,7 +20,7 @@ Everything the installer overwrites is backed up to ~/rice-backup-DATE first. Yo
 
 Weather widgets default to Stockholm. Set your own location in each widget's settings.
 
-On Nobara the installer also keeps `kde-nobara` installed. The rice uses its Plasma style and colour scheme, and Nobara's `nobara-community-wallpapers` package currently removes it on update, so the installer swaps it back and excludes that package from dnf in `/etc/dnf/libdnf5.conf.d/90-keep-kde-nobara.conf`.
+On Nobara the installer also ensures `kde-nobara` is installed, since the rice uses its Plasma style and colour scheme.
 
 ## Not included
 

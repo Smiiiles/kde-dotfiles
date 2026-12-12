@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Removed the `90-keep-kde-nobara.conf` dnf exclude and `nobara-community-wallpapers` swap from `install.sh` now that `kde-nobara` 6.8.4-1+ requires `nobara-community-wallpapers`. The installer now cleans up any old exclude file and upgrades or installs `kde-nobara` directly.
+
 ## [1.1.0] - 2026-12-10
 
 ### Added
