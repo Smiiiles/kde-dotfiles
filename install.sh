@@ -85,6 +85,17 @@ fi
 echo "Fonts, blue folder icons, terminal fetch and music visualizer"
 fc-cache -f
 python3 ~/.local/bin/bluefolders.py && /usr/libexec/plasma-changeicons Papirus-Dark-Blue || true
+for sz in 16x16 22x22 24x24 32x32 48x48 64x64; do
+  [ -f "/usr/share/icons/Papirus-Dark/$sz/devices/audio-headphones.svg" ] || continue
+  mkdir -p "$HOME/.local/share/icons/hicolor/$sz/status"
+  ln -sf "/usr/share/icons/Papirus-Dark/$sz/devices/audio-headphones.svg" "$HOME/.local/share/icons/hicolor/$sz/status/audio-headset-battery.svg"
+  ln -sf "/usr/share/icons/Papirus-Dark/$sz/devices/audio-headphones.svg" "$HOME/.local/share/icons/hicolor/$sz/status/audio-headphones-battery.svg"
+  if [ -f "/usr/share/icons/Papirus-Dark/$sz/symbolic/devices/audio-headphones-symbolic.svg" ]; then
+    ln -sf "/usr/share/icons/Papirus-Dark/$sz/symbolic/devices/audio-headphones-symbolic.svg" "$HOME/.local/share/icons/hicolor/$sz/status/audio-headset-battery-symbolic.svg"
+    ln -sf "/usr/share/icons/Papirus-Dark/$sz/symbolic/devices/audio-headphones-symbolic.svg" "$HOME/.local/share/icons/hicolor/$sz/status/audio-headphones-battery-symbolic.svg"
+  fi
+done
+gtk-update-icon-cache -f -t "$HOME/.local/share/icons/hicolor" 2>/dev/null || true
 kwriteconfig6 --file kdeglobals --group General --key TerminalApplication kitty
 kwriteconfig6 --file kdeglobals --group General --key TerminalService kitty.desktop
 if [ -s "$R/extras/fetch.sh" ] && ! grep -q '^fetch() {' ~/.bashrc; then

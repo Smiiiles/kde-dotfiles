@@ -6,8 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `install.sh` now symlinks `audio-headset-battery` and `audio-headphones-battery` (plus `-symbolic`) in `~/.local/share/icons/hicolor/*/status/` to Papirus-Dark's `audio-headphones` icons so Bluetooth headsets show a headphone icon in the Power & Battery popup.
+
 ### Fixed
 
+- `io.github.smiiiles.battpct` now resolves the hidden stock `org.kde.plasma.battery` applet from the parent `systemtray` model (`hiddenModel.sourceModel`), toggles its native popup via `systemTrayState.setActiveApplet`, keeps `preferredRepresentation: compactRepresentation` with a `fullRepresentation` stub so Plasma 6 renders the tray icon, and filters out phantom `ELAN2514` I2C touchscreen/stylus battery entries from the popup.
 - Removed the `90-keep-kde-nobara.conf` dnf exclude and `nobara-community-wallpapers` swap from `install.sh` now that `kde-nobara` 6.8.4-1+ requires `nobara-community-wallpapers`. The installer now cleans up any old exclude file and upgrades or installs `kde-nobara` directly.
 
 ## [1.1.0] - 2026-12-10

@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import org.kde.kitemmodels as KItemModels
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
@@ -12,6 +13,7 @@ PlasmoidItem {
     Plasmoid.icon: iconName()
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     Plasmoid.status: root.full ? PlasmaCore.Types.HiddenStatus : PlasmaCore.Types.ActiveStatus
+    preferredRepresentation: compactRepresentation
 
     P5Support.DataSource {
         id: pm
@@ -65,46 +67,77 @@ PlasmoidItem {
     toolTipMainText: percent >= 0 ? "Battery: " + percent + "%" : "Battery"
     toolTipSubText: profileName ? profileName + "\n" + plugText : plugText
 
+    property Item tray: null
     property Item stock: null
-    property Item stockFull: null
 
-    function findStock(item) {
-        if (!item) return null
-        if (item !== root && item.plasmoid && item.plasmoid.pluginName === "org.kde.plasma.battery" && item.fullRepresentationItem !== undefined) return item
-        var kids = item.children
-        for (var i = 0; i < kids.length; i++) {
-            var r = findStock(kids[i])
-            if (r) return r
+    function findTray() {
+        var p = root.parent
+        while (p) {
+            if (p.systemTrayState !== undefined && p.hiddenModel !== undefined) {
+                root.tray = p
+                return p
+            }
+            p = p.parent
         }
         return null
     }
 
-    function hideStock() {
-        if (stock && stock.plasmoid.status !== PlasmaCore.Types.HiddenStatus)
-            stock.plasmoid.status = PlasmaCore.Types.HiddenStatus
+    function patchPopup() {
+        var dlg = root.stock ? root.stock.fullRepresentationItem : null
+        if (!dlg || !dlg.model || dlg.model === filteredBatteries) return
+        filteredBatteries.sourceModel = dlg.model
+        dlg.model = filteredBatteries
     }
 
-    Timer {
-        interval: 1000; running: true; repeat: true; triggeredOnStart: true
-        onTriggered: {
-            if (!root.stock) {
-                var top = root
-                while (top.parent) top = top.parent
-                root.stock = root.findStock(top)
-            }
-            if (root.stock && !root.stockFull) {
-                root.stockFull = root.stock.fullRepresentationItem
-            }
-            if (root.stock && root.stockFull) {
-                root.hideStock()
-                running = false
-            }
+    function togglePopup() {
+        if (!root.tray) root.findTray()
+        if (!root.tray || !root.stock) return
+        if (root.tray.systemTrayState.expanded && root.tray.systemTrayState.activeApplet === root.stock) {
+            root.tray.systemTrayState.expanded = false
+        } else {
+            root.tray.systemTrayState.setActiveApplet(root.stock)
+            root.patchPopup()
         }
     }
 
+    KItemModels.KSortFilterProxyModel {
+        id: filteredBatteries
+        filterRoleName: "PrettyName"
+        filterRowCallback: (sourceRow, sourceParent) => {
+            var idx = sourceModel.index(sourceRow, 0, sourceParent)
+            var name = String(sourceModel.data(idx, filterRole) || "")
+            return name.indexOf("ELAN2514") === -1
+        }
+    }
+
+    Component.onCompleted: findTray()
+    onParentChanged: findTray()
+    onStockChanged: patchPopup()
+    Timer { interval: 500; running: root.tray === null; repeat: true; onTriggered: root.findTray() }
+
     Connections {
-        target: root.stock ? root.stock.plasmoid : null
-        function onStatusChanged() { root.hideStock() }
+        target: root.stock
+        function onFullRepresentationItemChanged() { root.patchPopup() }
+    }
+
+    Connections {
+        target: Plasmoid
+        function onActivated() { root.togglePopup() }
+    }
+
+    Instantiator {
+        active: root.tray !== null
+        model: root.tray ? (root.tray.hiddenModel.sourceModel || root.tray.hiddenModel) : null
+        delegate: QtObject {
+            required property var applet
+            function check() {
+                if (applet && applet !== root && applet.plasmoid && applet.plasmoid.pluginName === "org.kde.plasma.battery") {
+                    root.stock = applet
+                }
+            }
+            Component.onCompleted: check()
+            onAppletChanged: check()
+        }
     }
 
     compactRepresentation: Item {
@@ -116,7 +149,7 @@ PlasmoidItem {
             anchors.fill: parent
             hoverEnabled: true
             onEntered: root.refreshProfile()
-            onClicked: root.expanded = !root.expanded
+            onClicked: root.togglePopup()
         }
 
         Kirigami.Icon {
@@ -155,25 +188,5 @@ PlasmoidItem {
         }
     }
 
-    fullRepresentation: Item {
-        id: host
-        Layout.preferredWidth: Math.max(Kirigami.Units.gridUnit * 22, root.stockFull ? root.stockFull.implicitWidth : 0)
-        Layout.preferredHeight: Math.max(Kirigami.Units.gridUnit * 18, root.stockFull ? root.stockFull.implicitHeight : 0)
-        Layout.minimumWidth: Kirigami.Units.gridUnit * 18
-        Layout.minimumHeight: Kirigami.Units.gridUnit * 14
-
-        function adopt() {
-            if (root.stockFull && root.stockFull.parent !== host) {
-                root.stockFull.parent = host
-                root.stockFull.anchors.fill = host
-                root.stockFull.visible = true
-            }
-        }
-        Component.onCompleted: adopt()
-        onVisibleChanged: if (visible) adopt()
-        Connections {
-            target: root
-            function onStockFullChanged() { host.adopt() }
-        }
-    }
+    fullRepresentation: Item {}
 }
