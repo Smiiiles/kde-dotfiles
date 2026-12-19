@@ -105,7 +105,7 @@ if [ -s "$R/extras/fetch.sh" ] && ! grep -q '^fetch() {' ~/.bashrc; then
   cat "$R/extras/fetch.sh" >> ~/.bashrc
 fi
 systemctl --user daemon-reload
-systemctl --user enable --now cava-ws.service 2>/dev/null || true
+systemctl --user enable --now cava-ws.service tray-net-auto.service 2>/dev/null || true
 
 if [ -f "$R/extras/title.c" ] && flatpak info com.spotify.Client > /dev/null 2>&1; then
   echo "Spotify tray name fix"

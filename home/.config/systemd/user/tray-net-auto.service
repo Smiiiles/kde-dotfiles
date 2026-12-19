@@ -1,0 +1,12 @@
+[Unit]
+Description=Hide KDE Networks tray icon while connected to Ethernet
+After=plasma-plasmashell.service
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/bin/tray-net-auto.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

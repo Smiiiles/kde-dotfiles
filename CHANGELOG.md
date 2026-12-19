@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Added `tray-net-auto.service` (`home/.local/bin/tray-net-auto.py`) to watch NetworkManager over D-Bus and move the Networks tray icon (`org.kde.plasma.networkmanagement`) into the hidden tray popup while an Ethernet connection is active, restoring it to the visible tray on Wi-Fi or disconnect.
+
 ### Fixed
 
 - Added `Easy Effects` to `hiddenItems` on both system trays so EasyEffects 8 (Qt6, which registers StatusNotifierItem ID `Easy Effects` instead of `easyeffects` / `com.github.wwmm.easyeffects`) stays in the hidden tray popup instead of showing permanently in the panel.
