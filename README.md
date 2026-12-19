@@ -20,7 +20,7 @@ Everything the installer overwrites is backed up to ~/rice-backup-DATE first. Yo
 
 Weather widgets default to Stockholm. Set your own location in each widget's settings.
 
-On Nobara the installer also ensures `kde-nobara` is installed, since the rice uses its Plasma style and colour scheme.
+The `Nobara` Plasma style and colour scheme are bundled under `~/.local/share`, so the rounded panel look works on Fedora too and survives `kde-nobara` package updates. On Nobara the installer still ensures `kde-nobara` is installed for the matching system assets.
 
 ## Not included
 
@@ -35,7 +35,7 @@ On Nobara the installer also ensures `kde-nobara` is installed, since the rice u
 
 ## Credits
 
-Panel Colorizer by luisbocanegra, sddm-astronaut-theme by Keyitdev, Papirus icons by the Papirus team, the Utterly Round Dark window decoration (GPL-2.0, license included in its folder), BackgroundManager by Narukami.
+Panel Colorizer by luisbocanegra, Nobara Plasma style and colour scheme by GloriousEggroll / Nobara Project (GPL-2.0-or-later), sddm-astronaut-theme by Keyitdev, Papirus icons by the Papirus team, the Utterly Round Dark window decoration (GPL-2.0, license included in its folder), BackgroundManager by Narukami.
 
 ## Notes
 

@@ -31,6 +31,7 @@ cp -a "$R/home/." "$T/"
 grep -rlI /home/USER "$T" | while read -r f; do sed -i "s|/home/USER|$HOME|g" "$f"; done
 BK=~/rice-backup-$(date +%Y%m%d-%H%M%S)
 systemctl --user stop plasma-plasmashell.service 2>/dev/null || true
+rm -f ~/.cache/plasma_theme_*.kcache
 rsync -a --backup --backup-dir="$BK" --exclude .config/kglobalshortcutsrc "$T/" "$HOME/"
 
 echo "Merging shortcuts"
