@@ -1,5 +1,4 @@
 #!/bin/bash
 if [ -s "$HOME/.config/install-date" ]; then cat "$HOME/.config/install-date"; exit 0; fi
-t=$(stat -c %W / 2>/dev/null)
-if ! [ "${t:-0}" -gt 0 ] 2>/dev/null; then t=$(stat -c %Y /etc/machine-id); fi
-echo "$t"
+# Oldest wins: / gets a newer birth time when it moves to another subvolume or disk, machine-id keeps its date. Dates before 2001 are image placeholders.
+{ stat -c %W /; stat -c %Y /etc/machine-id; } 2>/dev/null | awk '$1 > 1000000000' | sort -n | head -n 1
