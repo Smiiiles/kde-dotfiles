@@ -7,7 +7,8 @@ case "$a" in y|Y) ;; *) exit 0 ;; esac
 
 echo "Installing packages"
 sudo dnf install -y kitty cava fastfetch python3 rsync git gcc gcc-c++ cmake extra-cmake-modules libplasma-devel \
-  kf6-kcoreaddons-devel python3-dbus python3-gobject gettext papirus-icon-theme plasma-milou kf6-kirigami-addons
+  'cmake(KF6CoreAddons)' 'cmake(KF6Package)' 'cmake(KF6Config)' 'cmake(KF6KirigamiPlatform)' 'cmake(KF6WindowSystem)' 'cmake(LayerShellQt)' \
+  python3-dbus python3-gobject gettext papirus-icon-theme plasma-milou kf6-kirigami-addons
 
 if grep -qi nobara /etc/os-release; then
   sudo rm -f /etc/dnf/libdnf5.conf.d/90-keep-kde-nobara.conf
