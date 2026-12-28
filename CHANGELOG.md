@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-28
+
 ### Fixed
 
 - Holding down Shift with a brightness key repeats again, in 1% increments and at the same pace as the 5% keys. In 1.3.0, you had to hit it once for each step since KDE won't repeat shortcuts that start a command. A little service named `brightness-hold.service` is handling the repeating now.
@@ -57,7 +59,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - First release: the whole KDE Plasma 6 rice with an installer that installs every package with dnf, builds Panel Colorizer, installs the widgets and backs up everything it overwrites first. `--sddm` also switches the login screen.
 
-[unreleased]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.0...HEAD
+[unreleased]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.0.0...v1.1.0
