@@ -53,7 +53,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - First release: the whole KDE Plasma 6 rice with an installer that installs every package with dnf, builds Panel Colorizer, installs the widgets and backs up everything it overwrites first. `--sddm` also switches the login screen.
 
-[unreleased]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.2.0...HEAD
+[unreleased]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Smiiiles/kde-dotfiles/releases/tag/v1.0.0
