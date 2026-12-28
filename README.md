@@ -10,6 +10,26 @@
 
 Plasma 6.8 on Wayland (Fedora/Nobara). Made on a 14" laptop at 159% scaling.
 
+## Screenshots
+
+![Desktop with the top bar, clock and dock](docs/screenshots/desktop.png)
+
+**Terminal (kitty and fastfetch)**
+
+![Terminal with fastfetch](docs/screenshots/terminal.png)
+
+**Top bar**
+
+![Top bar with system stats and tray](docs/screenshots/topbar.png)
+
+**Taskbar with a maximized window**
+
+![Taskbar with a maximized window](docs/screenshots/taskbar.png)
+
+**Login screen (`--sddm`)**
+
+![Login screen](docs/screenshots/login.jpg)
+
 ## Installing it
 
     bash install.sh
