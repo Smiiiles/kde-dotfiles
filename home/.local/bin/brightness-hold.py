@@ -2,9 +2,9 @@
 """Brightness keys: 5% steps, 1% with Shift, repeating while held.
 
 KDE does not repeat shortcuts that launch a command, so this listens for press and release itself.
+It sets KDE's own brightness. Writing to the backlight directly leaves KDE with an old value, which it
+puts back after an app has used HDR.
 """
-import os
-import subprocess
 import time
 
 import dbus
@@ -12,17 +12,17 @@ from dbus.mainloop.glib import DBusGMainLoop
 from gi.repository import GLib
 
 APP, TITLE = "brightness-hold", "Brightness keys"
-SCRIPT = os.path.expanduser("~/.local/bin/brightness-osd.sh")
+SB = "org.kde.ScreenBrightness"
 DELAY_MS, INTERVAL_MS = 270, 64
 # Some laptops repeat the plain keys themselves, as new presses every 32 ms. This skips every other one.
 MIN_GAP_S = 0.05
 MAX_STEPS = 110  # stops a hold whose release never arrives
 SHIFT, BRIGHT_UP, BRIGHT_DOWN = 0x02000000, 0x010000B2, 0x010000B3  # Qt key codes
 ACTIONS = {
-    "down": ("Decrease Screen Brightness by 1%", "1%-", SHIFT | BRIGHT_DOWN),
-    "up": ("Increase Screen Brightness by 1%", "1%+", SHIFT | BRIGHT_UP),
-    "down5": ("Decrease Screen Brightness by 5%", "5%-", BRIGHT_DOWN),
-    "up5": ("Increase Screen Brightness by 5%", "5%+", BRIGHT_UP),
+    "down": ("Decrease Screen Brightness by 1%", -1, SHIFT | BRIGHT_DOWN),
+    "up": ("Increase Screen Brightness by 1%", 1, SHIFT | BRIGHT_UP),
+    "down5": ("Decrease Screen Brightness by 5%", -5, BRIGHT_DOWN),
+    "up5": ("Increase Screen Brightness by 5%", 5, BRIGHT_UP),
 }
 
 DBusGMainLoop(set_as_default=True)
@@ -33,14 +33,29 @@ steps = 0
 last_step = 0.0
 
 
+def change(percent):
+    root = bus.get_object(SB, "/org/kde/ScreenBrightness", introspect=False)
+    for name in root.Get(SB, "DisplaysDBusNames", dbus_interface=dbus.PROPERTIES_IFACE):
+        display = bus.get_object(SB, f"/org/kde/ScreenBrightness/{name}", introspect=False)
+        info = display.GetAll(f"{SB}.Display", dbus_interface=dbus.PROPERTIES_IFACE)
+        if info["IsInternal"]:
+            top = int(info["MaxBrightness"])
+            value = int(info["Brightness"]) + top * percent // 100
+            display.SetBrightness(
+                dbus.Int32(max(0, min(top, value))), dbus.UInt32(0), dbus_interface=f"{SB}.Display"
+            )
+
+
 def step(arg):
     global steps, last_step
     now = time.monotonic()
-    if now - last_step < MIN_GAP_S:
+    gap = now - last_step
+    if gap < MIN_GAP_S:
         return
-    last_step = now
+    # Follow the rhythm, not the moment this ran, so one late step doesn't make the next one get skipped
+    last_step = last_step + INTERVAL_MS / 1000 if gap < 0.1 else now
     steps += 1
-    subprocess.Popen([SCRIPT, arg], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    change(arg)
 
 
 def stop(*_):

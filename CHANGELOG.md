@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- The brightness keys now adjust KDE's brightness instead of writing to the backlight like they did before. KDE held onto an old setting because of that, and once an app like mpv used HDR, it set the screen back to that previous value. The brightness slider now responds to the keys as well. Since `brightness-osd.sh` and `brightnessctl` aren't needed anymore, they've been removed.
+
 ## [1.3.2] - 2026-12-28
 
 ### Changed

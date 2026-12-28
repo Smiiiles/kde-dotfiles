@@ -15,7 +15,6 @@ echo "Installing packages"
 sudo dnf install -y kitty cava fastfetch python3 rsync git gcc gcc-c++ cmake extra-cmake-modules libplasma-devel \
   'cmake(KF6CoreAddons)' 'cmake(KF6Package)' 'cmake(KF6Config)' 'cmake(KF6KirigamiPlatform)' 'cmake(KF6WindowSystem)' 'cmake(LayerShellQt)' \
   python3-dbus python3-gobject gettext papirus-icon-theme plasma-milou kf6-kirigami-addons
-[ "$BRIGHT" = 0 ] || sudo dnf install -y brightnessctl
 
 if grep -qi nobara /etc/os-release; then
   sudo rm -f /etc/dnf/libdnf5.conf.d/90-keep-kde-nobara.conf
@@ -38,12 +37,12 @@ cp -a "$R/home/." "$T/"
 grep -rlI /home/USER "$T" | while read -r f; do sed -i "s|/home/USER|$HOME|g" "$f"; done
 BK=~/rice-backup-$(date +%Y%m%d-%H%M%S)
 # Older versions had the brightness keys in these, brightness-hold.py has them now
-OLD=(~/.local/share/applications/net.local.brightness-osd.sh*.desktop)
+OLD=(~/.local/bin/brightness-osd.sh ~/.local/share/applications/net.local.brightness-osd.sh*.desktop)
 if [ "$BRIGHT" = 0 ]; then
   echo "No laptop screen found, skipping the brightness keys"
-  rm -f "$T"/.local/bin/brightness-* "$T"/.config/systemd/user/brightness-hold.service
+  rm -f "$T"/.local/bin/brightness-hold.py "$T"/.config/systemd/user/brightness-hold.service
   systemctl --user disable --now brightness-hold.service 2>/dev/null || true
-  OLD+=(~/.local/bin/brightness-osd.sh ~/.local/bin/brightness-hold.py ~/.config/systemd/user/brightness-hold.service)
+  OLD+=(~/.local/bin/brightness-hold.py ~/.config/systemd/user/brightness-hold.service)
 elif ! grep -q OmniBook /sys/class/dmi/id/product_name 2>/dev/null; then
   # Shift+F3/F4 only match the brightness keys on the HP OmniBook. Elsewhere they would block apps' own Shift+F3.
   sed -i -E 's/^(down|up)=Shift\+F[34]\\t/\1=/' "$T/.config/kglobalshortcutsrc"
