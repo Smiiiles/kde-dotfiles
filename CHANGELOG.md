@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-28
+
 ### Fixed
 
 - The brightness keys now adjust KDE's brightness instead of writing to the backlight like they did before. KDE held onto an old setting because of that, and once an app like mpv used HDR, it set the screen back to that previous value. The brightness slider now responds to the keys as well. Since `brightness-osd.sh` and `brightnessctl` aren't needed anymore, they've been removed.
@@ -69,7 +71,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - First release: the whole KDE Plasma 6 rice with an installer that installs every package with dnf, builds Panel Colorizer, installs the widgets and backs up everything it overwrites first. `--sddm` also switches the login screen.
 
-[unreleased]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.2...HEAD
+[unreleased]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.3...HEAD
+[1.3.3]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.2.0...v1.3.0
