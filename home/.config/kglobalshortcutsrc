@@ -11,6 +11,11 @@ _k_friendly_name=Keyboard Layout Switcher
 480BA8F9346C5878168D8FEE0C0DEAF5-Ctrl+Alt+Space=Ctrl+Alt+Space,Ctrl+Alt+Space,Claude shortcut: Ctrl+Alt+Space
 _k_friendly_name=Claude
 
+[brightness-hold]
+_k_friendly_name=Brightness in 1% steps
+down=Shift+F3\tShift+Monitor Brightness Down,Shift+Monitor Brightness Down,Decrease Screen Brightness by 1%
+up=Shift+F4\tShift+Monitor Brightness Up,Shift+Monitor Brightness Up,Increase Screen Brightness by 1%
+
 [discord]
 _k_friendly_name=Discord
 discord-toggle-mute=CapsLock,CapsLock,Toggle Mute
@@ -311,12 +316,6 @@ toggle do not disturb=none,none,Toggle do not disturb
 
 [services][net.local.brightness-osd.sh-2.desktop]
 _launch=Monitor Brightness Up
-
-[services][net.local.brightness-osd.sh-3.desktop]
-_launch=Shift+F3\tShift+Monitor Brightness Down
-
-[services][net.local.brightness-osd.sh-4.desktop]
-_launch=Shift+F4\tShift+Monitor Brightness Up
 
 [services][net.local.brightness-osd.sh.desktop]
 _launch=Monitor Brightness Down

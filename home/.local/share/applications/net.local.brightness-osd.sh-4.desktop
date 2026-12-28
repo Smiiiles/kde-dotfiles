@@ -1,7 +1,0 @@
-[Desktop Entry]
-Exec=/home/USER/.local/bin/brightness-osd.sh 1%%+
-Name=Increase Screen Brightness by 1%
-NoDisplay=true
-StartupNotify=false
-Type=Application
-X-KDE-GlobalAccel-CommandShortcut=true
