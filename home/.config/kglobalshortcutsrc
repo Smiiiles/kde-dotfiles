@@ -257,11 +257,11 @@ stopmedia=Media Stop,Media Stop,Stop media playback
 [org_kde_powerdevil]
 Decrease Keyboard Brightness=Keyboard Brightness Down,Keyboard Brightness Down,Decrease Keyboard Brightness
 Decrease Screen Brightness=none,Monitor Brightness Down,Decrease Screen Brightness
-Decrease Screen Brightness Small=Shift+F3\tShift+Monitor Brightness Down,Shift+Monitor Brightness Down,Decrease Screen Brightness by 1%
+Decrease Screen Brightness Small=none,Shift+Monitor Brightness Down,Decrease Screen Brightness by 1%
 Hibernate=Hibernate,Hibernate,Hibernate
 Increase Keyboard Brightness=Keyboard Brightness Up,Keyboard Brightness Up,Increase Keyboard Brightness
 Increase Screen Brightness=none,Monitor Brightness Up,Increase Screen Brightness
-Increase Screen Brightness Small=Shift+F4\tShift+Monitor Brightness Up,Shift+Monitor Brightness Up,Increase Screen Brightness by 1%
+Increase Screen Brightness Small=none,Shift+Monitor Brightness Up,Increase Screen Brightness by 1%
 PowerDown=Power Down,Power Down,Power Down
 PowerOff=Power Off,Power Off,Power Off
 Sleep=Sleep,Sleep,Suspend
@@ -311,6 +311,12 @@ toggle do not disturb=none,none,Toggle do not disturb
 
 [services][net.local.brightness-osd.sh-2.desktop]
 _launch=Monitor Brightness Up
+
+[services][net.local.brightness-osd.sh-3.desktop]
+_launch=Shift+F3\tShift+Monitor Brightness Down
+
+[services][net.local.brightness-osd.sh-4.desktop]
+_launch=Shift+F4\tShift+Monitor Brightness Up
 
 [services][net.local.brightness-osd.sh.desktop]
 _launch=Monitor Brightness Down

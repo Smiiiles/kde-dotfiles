@@ -6,7 +6,7 @@ read -rp "Continue? [y/N] " a
 case "$a" in y|Y) ;; *) exit 0 ;; esac
 
 echo "Installing packages"
-sudo dnf install -y kitty cava fastfetch python3 rsync git gcc gcc-c++ cmake extra-cmake-modules libplasma-devel \
+sudo dnf install -y kitty cava fastfetch brightnessctl python3 rsync git gcc gcc-c++ cmake extra-cmake-modules libplasma-devel \
   'cmake(KF6CoreAddons)' 'cmake(KF6Package)' 'cmake(KF6Config)' 'cmake(KF6KirigamiPlatform)' 'cmake(KF6WindowSystem)' 'cmake(LayerShellQt)' \
   python3-dbus python3-gobject gettext papirus-icon-theme plasma-milou kf6-kirigami-addons
 

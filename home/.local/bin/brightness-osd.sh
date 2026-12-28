@@ -5,7 +5,7 @@ STAMP="$DIR/stamp"
 NOW=$(date +%s%N)
 echo "$NOW" > "$STAMP"
 
-OUT=$(brightnessctl -m set "$1")
+OUT=$(brightnessctl -n1 -m set "$1")
 PERCENT=$(echo "$OUT" | cut -d, -f4 | tr -d '%')
 
 (

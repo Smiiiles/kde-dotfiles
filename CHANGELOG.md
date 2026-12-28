@@ -12,6 +12,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Shift+F3/F4 (1% brightness steps) now continue from the same value as F3/F4 (5% steps). They went through KDE's own handler, which keeps its own brightness value, so the screen could jump back to an old level. All four keys now use `brightness-osd.sh`.
+- The brightness keys stop just above 0 instead of going all the way down to 0.
+- `install.sh` now installs `brightnessctl`, which the brightness keys need.
 - The System age widget (`install-date`) now uses the oldest of the birth time of `/` and the date of `/etc/machine-id`. Before, it could restart from zero when `/` was moved to a new subvolume or disk.
 - Added `Easy Effects` to `hiddenItems` on both system trays so EasyEffects 8 (Qt6, which registers StatusNotifierItem ID `Easy Effects` instead of `easyeffects` / `com.github.wwmm.easyeffects`) stays in the hidden tray popup instead of showing permanently in the panel.
 - Bundled the `Nobara` Plasma desktop theme (`home/.local/share/plasma/desktoptheme/Nobara`) and colour scheme (`home/.local/share/color-schemes/Nobara.colors`) directly in the repo, and cleared `~/.cache/plasma_theme_*.kcache` on install. Plasma loads user-local themes before `/usr/share`, so the bottom panel and taskbar stay rounded even if a Nobara update removes `kde-nobara` or on plain Fedora without it.
