@@ -18,6 +18,8 @@ Add --sddm to also switch the login screen to SDDM with the rice's own login the
 
 Everything the installer overwrites is backed up to ~/rice-backup-DATE first. Your own global shortcuts are kept; the rice's shortcuts are added on top.
 
+The brightness keys (5%, or 1% if you hold Shift) are only set up on laptops that have a screen built in. KDE manages the brightness on desktops on its own.
+
 Weather widgets default to Stockholm. Set your own location in each widget's settings.
 
 The `Nobara` Plasma style and colour scheme are bundled under `~/.local/share`, so the rounded panel look works on Fedora too and survives `kde-nobara` package updates. On Nobara the installer still ensures `kde-nobara` is installed for the matching system assets.

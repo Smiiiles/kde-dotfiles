@@ -5,10 +5,17 @@ echo "This replaces your Plasma look and panels, and adds the rice's shortcuts t
 read -rp "Continue? [y/N] " a
 case "$a" in y|Y) ;; *) exit 0 ;; esac
 
+# The brightness keys are only for laptops. Anywhere else KDE keeps handling brightness itself.
+BRIGHT=0
+case "$(hostnamectl chassis 2>/dev/null)" in
+  laptop|convertible|detachable) [ -n "$(ls -A /sys/class/backlight 2>/dev/null)" ] && BRIGHT=1 ;;
+esac
+
 echo "Installing packages"
-sudo dnf install -y kitty cava fastfetch brightnessctl python3 rsync git gcc gcc-c++ cmake extra-cmake-modules libplasma-devel \
+sudo dnf install -y kitty cava fastfetch python3 rsync git gcc gcc-c++ cmake extra-cmake-modules libplasma-devel \
   'cmake(KF6CoreAddons)' 'cmake(KF6Package)' 'cmake(KF6Config)' 'cmake(KF6KirigamiPlatform)' 'cmake(KF6WindowSystem)' 'cmake(LayerShellQt)' \
   python3-dbus python3-gobject gettext papirus-icon-theme plasma-milou kf6-kirigami-addons
+[ "$BRIGHT" = 0 ] || sudo dnf install -y brightnessctl
 
 if grep -qi nobara /etc/os-release; then
   sudo rm -f /etc/dnf/libdnf5.conf.d/90-keep-kde-nobara.conf
@@ -30,6 +37,16 @@ T=$(mktemp -d)
 cp -a "$R/home/." "$T/"
 grep -rlI /home/USER "$T" | while read -r f; do sed -i "s|/home/USER|$HOME|g" "$f"; done
 BK=~/rice-backup-$(date +%Y%m%d-%H%M%S)
+if [ "$BRIGHT" = 0 ]; then
+  echo "No laptop screen found, skipping the brightness keys"
+  rm -f "$T"/.local/bin/brightness-osd.sh "$T"/.local/share/applications/net.local.brightness-osd.sh*.desktop
+  for f in ~/.local/bin/brightness-osd.sh ~/.local/share/applications/net.local.brightness-osd.sh*.desktop; do
+    if [ -f "$f" ]; then mkdir -p "$BK/$(dirname "${f#"$HOME"/}")"; mv "$f" "$BK/${f#"$HOME"/}"; fi
+  done
+elif ! grep -q OmniBook /sys/class/dmi/id/product_name 2>/dev/null; then
+  # Shift+F3/F4 only match the brightness keys on the HP OmniBook. Elsewhere they would block apps' own Shift+F3.
+  sed -i -E 's/^_launch=Shift\+F[34]\\t/_launch=/' "$T/.config/kglobalshortcutsrc"
+fi
 systemctl --user stop plasma-plasmashell.service 2>/dev/null || true
 rm -f ~/.cache/plasma_theme_*.kcache
 rsync -a --backup --backup-dir="$BK" --exclude .config/kglobalshortcutsrc "$T/" "$HOME/"
@@ -38,9 +55,9 @@ echo "Merging shortcuts"
 if [ -f "$T/.config/kglobalshortcutsrc" ]; then
   mkdir -p "$BK/.config" ~/.config
   [ -f ~/.config/kglobalshortcutsrc ] && cp ~/.config/kglobalshortcutsrc "$BK/.config/"
-  python3 - "$T/.config/kglobalshortcutsrc" ~/.config/kglobalshortcutsrc << 'PYEOF'
+  python3 - "$T/.config/kglobalshortcutsrc" ~/.config/kglobalshortcutsrc "$BRIGHT" << 'PYEOF'
 import os, sys
-new, cur = sys.argv[1:3]
+new, cur, bright = sys.argv[1:4]
 def load(p):
     secs = {}
     if not os.path.isfile(p):
@@ -55,8 +72,21 @@ def load(p):
             k, v = s.split("=", 1)
             secs[sec][k] = v
     return secs
-base = load(cur)
-for sec, kv in load(new).items():
+base, rice = load(cur), load(new)
+if bright == "0":
+    osd = "[services][net.local.brightness-osd.sh"
+    had = any(sec.startswith(osd) for sec in base)
+    for d in (base, rice):
+        for sec in [sec for sec in d if sec.startswith(osd)]:
+            del d[sec]
+    pd = "[org_kde_powerdevil]"
+    for k in [k for k in rice.get(pd, {}) if "Screen Brightness" in k]:
+        del rice[pd][k]
+        # An earlier install changed KDE's own brightness keys, set them back to default
+        cur_v = base.get(pd, {}).get(k, "").split(",")
+        if had and len(cur_v) > 1 and (cur_v[0] == "none" or cur_v[0].startswith(("Shift+F3", "Shift+F4"))):
+            base[pd][k] = ",".join([cur_v[1]] + cur_v[1:])
+for sec, kv in rice.items():
     base.setdefault(sec, {}).update(kv)
 with open(cur, "w", encoding="utf-8") as f:
     f.write("\n\n".join(sec + "\n" + "\n".join(f"{k}={v}" for k, v in kv.items()) for sec, kv in base.items()) + "\n")
