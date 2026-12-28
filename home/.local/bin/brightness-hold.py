@@ -1,24 +1,28 @@
 #!/usr/bin/python3
-"""Shift + brightness keys: 1% steps that repeat while held.
+"""Brightness keys: 5% steps, 1% with Shift, repeating while held.
 
 KDE does not repeat shortcuts that launch a command, so this listens for press and release itself.
 """
 import os
 import subprocess
+import time
 
 import dbus
 from dbus.mainloop.glib import DBusGMainLoop
 from gi.repository import GLib
 
-APP, TITLE = "brightness-hold", "Brightness in 1% steps"
+APP, TITLE = "brightness-hold", "Brightness keys"
 SCRIPT = os.path.expanduser("~/.local/bin/brightness-osd.sh")
-# Same timing as the laptop keyboard's own repeat on the plain brightness keys
-DELAY_MS, INTERVAL_MS = 270, 32
+DELAY_MS, INTERVAL_MS = 270, 64
+# Some laptops repeat the plain keys themselves, as new presses every 32 ms. This skips every other one.
+MIN_GAP_S = 0.05
 MAX_STEPS = 110  # stops a hold whose release never arrives
 SHIFT, BRIGHT_UP, BRIGHT_DOWN = 0x02000000, 0x010000B2, 0x010000B3  # Qt key codes
 ACTIONS = {
-    "down": ("Decrease Screen Brightness by 1%", "1%-", BRIGHT_DOWN),
-    "up": ("Increase Screen Brightness by 1%", "1%+", BRIGHT_UP),
+    "down": ("Decrease Screen Brightness by 1%", "1%-", SHIFT | BRIGHT_DOWN),
+    "up": ("Increase Screen Brightness by 1%", "1%+", SHIFT | BRIGHT_UP),
+    "down5": ("Decrease Screen Brightness by 5%", "5%-", BRIGHT_DOWN),
+    "up5": ("Increase Screen Brightness by 5%", "5%+", BRIGHT_UP),
 }
 
 DBusGMainLoop(set_as_default=True)
@@ -26,12 +30,17 @@ bus = dbus.SessionBus()
 loop = GLib.MainLoop()
 timer = 0
 steps = 0
+last_step = 0.0
 
 
 def step(arg):
-    global steps
+    global steps, last_step
+    now = time.monotonic()
+    if now - last_step < MIN_GAP_S:
+        return
+    last_step = now
     steps += 1
-    subprocess.run([SCRIPT, arg], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.Popen([SCRIPT, arg], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def stop(*_):
@@ -78,8 +87,8 @@ accel = dbus.Interface(bus.get_object("org.kde.kglobalaccel", "/kglobalaccel"), 
 for name, (text, _, key) in ACTIONS.items():
     action = [APP, name, TITLE, text]
     accel.doRegister(action)
-    accel.setShortcutKeys(action, keys(SHIFT | key), dbus.UInt32(8))  # the default
-    accel.setShortcutKeys(action, keys(SHIFT | key), dbus.UInt32(2))  # active, a saved shortcut wins
+    accel.setShortcutKeys(action, keys(key), dbus.UInt32(8))  # the default
+    accel.setShortcutKeys(action, keys(key), dbus.UInt32(2))  # active, a saved shortcut wins
 
 component = bus.get_object("org.kde.kglobalaccel", accel.getComponent(APP))
 component.connect_to_signal("globalShortcutPressed", pressed, "org.kde.kglobalaccel.Component")

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- When you hold down the 5% and the 1% brightness keys, they now repeat at half the speed. All of them now use `brightness-hold.service`, so the plain keys don't rely on keyboard repeat speed anymore.
+
 ## [1.3.1] - 2026-12-28
 
 ### Fixed

@@ -37,13 +37,13 @@ T=$(mktemp -d)
 cp -a "$R/home/." "$T/"
 grep -rlI /home/USER "$T" | while read -r f; do sed -i "s|/home/USER|$HOME|g" "$f"; done
 BK=~/rice-backup-$(date +%Y%m%d-%H%M%S)
-# Version 1.3.0 had the 1% brightness keys in these, brightness-hold.py has them now
-OLD=(~/.local/share/applications/net.local.brightness-osd.sh-[34].desktop)
+# Older versions had the brightness keys in these, brightness-hold.py has them now
+OLD=(~/.local/share/applications/net.local.brightness-osd.sh*.desktop)
 if [ "$BRIGHT" = 0 ]; then
   echo "No laptop screen found, skipping the brightness keys"
-  rm -f "$T"/.local/bin/brightness-* "$T"/.config/systemd/user/brightness-hold.service "$T"/.local/share/applications/net.local.brightness-osd.sh*.desktop
+  rm -f "$T"/.local/bin/brightness-* "$T"/.config/systemd/user/brightness-hold.service
   systemctl --user disable --now brightness-hold.service 2>/dev/null || true
-  OLD=(~/.local/bin/brightness-osd.sh ~/.local/bin/brightness-hold.py ~/.config/systemd/user/brightness-hold.service ~/.local/share/applications/net.local.brightness-osd.sh*.desktop)
+  OLD+=(~/.local/bin/brightness-osd.sh ~/.local/bin/brightness-hold.py ~/.config/systemd/user/brightness-hold.service)
 elif ! grep -q OmniBook /sys/class/dmi/id/product_name 2>/dev/null; then
   # Shift+F3/F4 only match the brightness keys on the HP OmniBook. Elsewhere they would block apps' own Shift+F3.
   sed -i -E 's/^(down|up)=Shift\+F[34]\\t/\1=/' "$T/.config/kglobalshortcutsrc"
@@ -77,12 +77,11 @@ def load(p):
             secs[sec][k] = v
     return secs
 base, rice = load(cur), load(new)
+osd = "[services][net.local.brightness-osd.sh"
 if bright == "0":
-    osd = "[services][net.local.brightness-osd.sh"
     had = any(sec.startswith(osd) for sec in base)
     for d in (base, rice):
-        for sec in [sec for sec in d if sec.startswith(osd) or sec == "[brightness-hold]"]:
-            del d[sec]
+        d.pop("[brightness-hold]", None)
     pd = "[org_kde_powerdevil]"
     for k in [k for k in rice.get(pd, {}) if "Screen Brightness" in k]:
         del rice[pd][k]
@@ -90,8 +89,8 @@ if bright == "0":
         cur_v = base.get(pd, {}).get(k, "").split(",")
         if had and len(cur_v) > 1 and (cur_v[0] == "none" or cur_v[0].startswith(("Shift+F3", "Shift+F4"))):
             base[pd][k] = ",".join([cur_v[1]] + cur_v[1:])
-for n in (3, 4):
-    base.pop(f"[services][net.local.brightness-osd.sh-{n}.desktop]", None)
+for sec in [sec for sec in base if sec.startswith(osd)]:
+    del base[sec]
 for sec, kv in rice.items():
     base.setdefault(sec, {}).update(kv)
 with open(cur, "w", encoding="utf-8") as f:

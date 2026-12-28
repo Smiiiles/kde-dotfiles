@@ -1,5 +1,5 @@
 [Unit]
-Description=Shift + brightness keys, 1% steps that repeat while held
+Description=Brightness keys, 5% steps or 1% with Shift, repeating while held
 After=plasma-kwin_wayland.service
 PartOf=graphical-session.target
 

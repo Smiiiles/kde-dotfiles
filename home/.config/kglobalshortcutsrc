@@ -12,9 +12,11 @@ _k_friendly_name=Keyboard Layout Switcher
 _k_friendly_name=Claude
 
 [brightness-hold]
-_k_friendly_name=Brightness in 1% steps
+_k_friendly_name=Brightness keys
 down=Shift+F3\tShift+Monitor Brightness Down,Shift+Monitor Brightness Down,Decrease Screen Brightness by 1%
+down5=Monitor Brightness Down,Monitor Brightness Down,Decrease Screen Brightness by 5%
 up=Shift+F4\tShift+Monitor Brightness Up,Shift+Monitor Brightness Up,Increase Screen Brightness by 1%
+up5=Monitor Brightness Up,Monitor Brightness Up,Increase Screen Brightness by 5%
 
 [discord]
 _k_friendly_name=Discord
@@ -313,12 +315,6 @@ show-on-mouse-pos=Meta+V,Meta+V,Show Clipboard Items at Mouse Position
 switch to next activity=none,none,Switch to Next Activity
 switch to previous activity=none,none,Switch to Previous Activity
 toggle do not disturb=none,none,Toggle do not disturb
-
-[services][net.local.brightness-osd.sh-2.desktop]
-_launch=Monitor Brightness Up
-
-[services][net.local.brightness-osd.sh.desktop]
-_launch=Monitor Brightness Down
 
 [services][net.local.toggle-touchscreen.sh-2.desktop]
 _launch=Meta+P
