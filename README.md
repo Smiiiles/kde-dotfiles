@@ -26,6 +26,10 @@ Plasma 6.8 on Wayland (Fedora/Nobara). Made on a 14" laptop at 159% scaling.
 
 ![Taskbar with a maximized window](docs/screenshots/taskbar.png)
 
+**Start menu**
+
+![Start menu with search and power buttons](docs/screenshots/start-menu.png)
+
 **Login screen (`--sddm`)**
 
 ![Login screen](docs/screenshots/login.jpg)
