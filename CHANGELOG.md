@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-28
+
 ### Changed
 
 - When you hold down the 5% and the 1% brightness keys, they now repeat at half the speed. All of them now use `brightness-hold.service`, so the plain keys don't rely on keyboard repeat speed anymore.
@@ -63,7 +65,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - First release: the whole KDE Plasma 6 rice with an installer that installs every package with dnf, builds Panel Colorizer, installs the widgets and backs up everything it overwrites first. `--sddm` also switches the login screen.
 
-[unreleased]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.1...HEAD
+[unreleased]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.2...HEAD
+[1.3.2]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.1.0...v1.2.0
