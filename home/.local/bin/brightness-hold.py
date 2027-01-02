@@ -3,8 +3,10 @@
 
 KDE does not repeat shortcuts that launch a command, so this listens for press and release itself.
 It sets KDE's own brightness. Writing to the backlight directly leaves KDE with an old value, which it
-puts back after an app has used HDR.
+puts back after an app has used HDR. At 0%, KWin stops at backlight level 1, so this drops sysfs to 0
+via logind once KWin's fade settles; raising brightness above 0% lets KWin turn the panel back on.
 """
+import os
 import time
 
 import dbus
@@ -13,7 +15,9 @@ from gi.repository import GLib
 
 APP, TITLE = "brightness-hold", "Brightness keys"
 SB = "org.kde.ScreenBrightness"
+BL_DIR = "/sys/class/backlight"
 DELAY_MS, INTERVAL_MS = 270, 64
+OFF_POLL_MS, OFF_FALLBACK_TICK, OFF_MAX_TICKS, OFF_CONFIRM_HITS = 50, 8, 30, 3
 # Some laptops repeat the plain keys themselves, as new presses every 32 ms. This skips every other one.
 MIN_GAP_S = 0.05
 MAX_STEPS = 110  # stops a hold whose release never arrives
@@ -27,10 +31,106 @@ ACTIONS = {
 
 DBusGMainLoop(set_as_default=True)
 bus = dbus.SessionBus()
+sysbus = dbus.SystemBus()
 loop = GLib.MainLoop()
 timer = 0
 steps = 0
 last_step = 0.0
+off_timer = 0
+off_ticks = 0
+off_zero_hits = 0
+
+
+def backlight_dev():
+    try:
+        names = sorted(os.listdir(BL_DIR))
+    except OSError:
+        return None
+    return names[0] if names else None
+
+
+def read_backlight(dev):
+    try:
+        with open(f"{BL_DIR}/{dev}/brightness") as f:
+            return int(f.read())
+    except (OSError, ValueError):
+        return None
+
+
+def set_backlight_zero(dev):
+    try:
+        session = sysbus.get_object("org.freedesktop.login1", "/org/freedesktop/login1/session/auto", introspect=False)
+        session.SetBrightness("backlight", dev, dbus.UInt32(0), dbus_interface="org.freedesktop.login1.Session")
+    except dbus.DBusException:
+        pass
+
+
+def internal_brightness():
+    try:
+        root = bus.get_object(SB, "/org/kde/ScreenBrightness", introspect=False)
+        vals = []
+        for name in root.Get(SB, "DisplaysDBusNames", dbus_interface=dbus.PROPERTIES_IFACE):
+            display = bus.get_object(SB, f"/org/kde/ScreenBrightness/{name}", introspect=False)
+            info = display.GetAll(f"{SB}.Display", dbus_interface=dbus.PROPERTIES_IFACE)
+            if info["IsInternal"]:
+                vals.append(int(info["Brightness"]))
+        return min(vals) if vals else None
+    except dbus.DBusException:
+        return None
+
+
+def cancel_off():
+    global off_timer
+    if off_timer:
+        GLib.source_remove(off_timer)
+        off_timer = 0
+
+
+def poll_off():
+    global off_timer, off_ticks, off_zero_hits
+    level = internal_brightness()
+    dev = backlight_dev()
+    cur = read_backlight(dev) if dev else None
+    if level is None or level > 0 or cur is None:
+        off_timer = 0
+        return False
+    if cur == 0:
+        off_zero_hits += 1
+        if off_zero_hits >= OFF_CONFIRM_HITS:
+            off_timer = 0
+            return False
+        return True
+    off_zero_hits = 0
+    off_ticks += 1
+    # Wait for KWin's fade to reach its floor (usually 1) before cutting to 0 so it doesn't overwrite us
+    if cur <= 1 or off_ticks >= OFF_FALLBACK_TICK:
+        set_backlight_zero(dev)
+    if off_ticks >= OFF_MAX_TICKS:
+        off_timer = 0
+        return False
+    return True
+
+
+def schedule_off():
+    global off_timer, off_ticks, off_zero_hits
+    if off_timer or not backlight_dev():
+        return
+    off_ticks = 0
+    off_zero_hits = 0
+    off_timer = GLib.timeout_add(OFF_POLL_MS, poll_off)
+
+
+def on_brightness_changed(name, value, *_):
+    try:
+        display = bus.get_object(SB, f"/org/kde/ScreenBrightness/{name}", introspect=False)
+        if not display.Get(f"{SB}.Display", "IsInternal", dbus_interface=dbus.PROPERTIES_IFACE):
+            return
+    except dbus.DBusException:
+        return
+    if int(value) == 0:
+        schedule_off()
+    else:
+        cancel_off()
 
 
 def change(percent):
@@ -39,11 +139,17 @@ def change(percent):
         display = bus.get_object(SB, f"/org/kde/ScreenBrightness/{name}", introspect=False)
         info = display.GetAll(f"{SB}.Display", dbus_interface=dbus.PROPERTIES_IFACE)
         if info["IsInternal"]:
+            cur = int(info["Brightness"])
             top = int(info["MaxBrightness"])
-            value = int(info["Brightness"]) + top * percent // 100
-            display.SetBrightness(
-                dbus.Int32(max(0, min(top, value))), dbus.UInt32(0), dbus_interface=f"{SB}.Display"
-            )
+            value = max(0, min(top, cur + top * percent // 100))
+            if value > 0:
+                cancel_off()
+            elif cur == 0:
+                schedule_off()
+                continue
+            display.SetBrightness(dbus.Int32(value), dbus.UInt32(0), dbus_interface=f"{SB}.Display")
+            if value == 0:
+                schedule_off()
 
 
 def step(arg):
@@ -108,6 +214,9 @@ for name, (text, _, key) in ACTIONS.items():
 component = bus.get_object("org.kde.kglobalaccel", accel.getComponent(APP))
 component.connect_to_signal("globalShortcutPressed", pressed, "org.kde.kglobalaccel.Component")
 component.connect_to_signal("globalShortcutReleased", stop, "org.kde.kglobalaccel.Component")
+bus.add_signal_receiver(
+    on_brightness_changed, signal_name="BrightnessChanged", dbus_interface=SB, path="/org/kde/ScreenBrightness"
+)
 # KWin restarted: quit, systemd starts this again and it registers with the new one
 bus.watch_name_owner("org.kde.kglobalaccel", lambda owner: owner or loop.quit())
 loop.run()

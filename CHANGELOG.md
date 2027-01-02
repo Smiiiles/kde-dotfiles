@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.4] - 2027-01-02
+
+### Changed
+
+- Setting brightness to 0% (with the brightness keys or Plasma's brightness slider) now turns the built-in screen off completely instead of stopping at KWin's minimum backlight level (`1`). `brightness-hold.py` waits for KWin's fade to settle, then drops `/sys/class/backlight/*/brightness` to `0` through `systemd-logind`. The screen stays off if you move the mouse or type, and turns back on as soon as you raise brightness above 0%.
+
 ## [1.3.3] - 2026-12-28
 
 ### Fixed
@@ -71,7 +77,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - First release: the whole KDE Plasma 6 rice with an installer that installs every package with dnf, builds Panel Colorizer, installs the widgets and backs up everything it overwrites first. `--sddm` also switches the login screen.
 
-[unreleased]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.3...HEAD
+[unreleased]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.4...HEAD
+[1.3.4]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.3...v1.3.4
 [1.3.3]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/Smiiiles/kde-dotfiles/compare/v1.3.0...v1.3.1
